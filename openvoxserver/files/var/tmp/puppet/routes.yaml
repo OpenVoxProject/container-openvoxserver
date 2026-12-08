@@ -1,0 +1,6 @@
+# Copied via 85-setup-storeconfigs.sh unless USE_OPENVOXDB is set to false
+---
+server:
+  facts:
+    terminus: puppetdb
+    cache: yaml

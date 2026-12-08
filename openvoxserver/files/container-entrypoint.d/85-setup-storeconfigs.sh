@@ -25,4 +25,8 @@ if [ "$USE_OPENVOXDB" = 'false' ]; then
   if [ "$OPENVOX_STORECONFIGS_BACKEND" = 'puppetdb' ]; then
     config_set server storeconfigs false
   fi
+
+  rm -f /etc/puppetlabs/puppet/routes.yaml
+elif [ ! -f /etc/puppetlabs/puppet/routes.yaml ]; then
+  cp /var/tmp/puppet/routes.yaml /etc/puppetlabs/puppet/routes.yaml
 fi
