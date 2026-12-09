@@ -4,9 +4,14 @@ require 'hocon/parser/config_document_factory'
 require 'hocon/config_value_factory'
 
 auth_conf = '/etc/puppetlabs/puppetserver/conf.d/auth.conf'
+rule_name = 'puppet admin api clear caches'
 
 conf_hash = Hocon.load(auth_conf)
 conf = Hocon::Parser::ConfigDocumentFactory.parse_file(auth_conf)
+
+# This runs on every start. The server refuses to start with two rules of the
+# same name, so the rule must not be added again.
+exit 0 if conf_hash['authorization']['rules'].any? { |rule| rule['name'] == rule_name }
 
 rule_to_add = [
   {
@@ -16,8 +21,8 @@ rule_to_add = [
       'method' => 'delete'
     },
     'allow'      => '*',
-    'sort-order' => 500,
-    'name'       => 'puppet admin api clear caches'
+    'sort-order' => 399,
+    'name'       => rule_name
   }
 ]
 
