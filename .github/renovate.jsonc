@@ -73,6 +73,14 @@
       ]
     },
     {
+      "matchPackageNames": [
+        "openvox",
+        "openvox-server",
+        "openvoxdb"
+      ],
+      "groupName": "OpenVox Platform"
+    },
+    {
       "matchDatasources": [
         "custom.voxpupuli-artifacts"
       ],
