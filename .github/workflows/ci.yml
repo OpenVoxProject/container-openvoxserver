@@ -76,6 +76,9 @@ jobs:
           grep -q '"type":"Host"' catalog.json
           grep -q '"type":"Cron"' catalog.json
 
+      - name: Test environment cache delete API
+        run: tests/env_cache_delete.sh ci/openvoxserver:${{ matrix.server_version }}-${{ matrix.os }}-${{ matrix.platform }}
+
   tests:
     name: Test suite
     if: always()
