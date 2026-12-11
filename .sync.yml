@@ -47,6 +47,11 @@
       defaultRegistryUrlTemplate: 'https://artifacts.voxpupuli.org/{{packageName}}/'
       format: html
   renovate_package_rules:
+    - matchPackageNames:
+        - openvox
+        - openvox-server
+        - openvoxdb
+      groupName: OpenVox Platform
     - matchDatasources:
         - custom.voxpupuli-artifacts
       extractVersion: '^(?<version>\d+\.\d+\.\d+)/$'
