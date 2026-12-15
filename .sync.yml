@@ -129,6 +129,7 @@
       commands:
         - >-
           docker buildx imagetools create
+          --annotation "index:org.opencontainers.image.revision=${{ github.sha }}"
           -t ghcr.io/openvoxproject/openvoxserver:latest
           -t docker.io/voxpupuli/openvoxserver:latest
           ghcr.io/openvoxproject/openvoxserver:${{ matrix.release }}-${{ github.sha }}-ubuntu-arm64
@@ -138,6 +139,7 @@
       commands:
         - >-
           docker buildx imagetools create
+          --annotation "index:org.opencontainers.image.revision=${{ github.sha }}"
           -t ghcr.io/openvoxproject/openvoxserver:latest-alpine
           -t docker.io/voxpupuli/openvoxserver:latest-alpine
           ghcr.io/openvoxproject/openvoxserver:${{ matrix.release }}-${{ github.sha }}-alpine-arm64
