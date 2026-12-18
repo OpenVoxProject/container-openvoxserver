@@ -150,7 +150,7 @@ The following environment variables are supported:
 | __OPENVOX_STORECONFIGS__                    | Sets `storeconfigs` in puppet.conf<br><br>Defaults to `true` |
 | __OPENVOX_STORECONFIGS_BACKEND__            | Sets `storeconfigs_backend` in puppet.conf<br><br>Defaults to `puppetdb` |
 | __OPENVOXDB_SERVER_URLS__                   | The URL of the OpenVoxDB servers. This is used to connect to the OpenVoxDB server. <br><br> Defaults to `https://openvoxdb:8081`<br> Please note that within a compose file, you must provide all environment variables as Hash and not as Array!<br> environment:<br> `OPENVOXDB_SERVER_URLS: 'https://openvoxdb:8081'` |
-| __OPENVOXSERVER_ENABLE_ENV_CACHE_DEL_API__  | Enable the puppet admin api endpoint via certificates to allow clearing environment caches<br><br> Defaults to `true` |
+| __OPENVOXSERVER_ENABLE_ENV_CACHE_DEL_API__  | Enable the puppet admin api endpoint via certificates to allow clearing environment caches<br><br> Defaults to `false` |
 | __OPENVOXSERVER_ENVIRONMENT_TIMEOUT__       | Configure the environment timeout<br><br> Defaults to `unlimited` |
 | __OPENVOXSERVER_GRAPHITE_EXPORTER_ENABLED__ | Activate the graphite exporter. Also needs __OPENVOXSERVER_GRAPHITE_HOST__ and __OPENVOXSERVER_GRAPHITE_PORT__<br><br>  Defaults to `false` |
 | __OPENVOXSERVER_GRAPHITE_HOST__             | Only used if __OPENVOXSERVER_GRAPHITE_EXPORTER_ENABLED__ is set to `true`. FQDN or Hostname of the graphite server where puppet should push metrics to. <br><br> Defaults to `exporter` |

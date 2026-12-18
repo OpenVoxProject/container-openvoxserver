@@ -1,5 +1,14 @@
 # Migrations
 
+## `OPENVOXSERVER_ENABLE_ENV_CACHE_DEL_API` defaults to `false`
+
+Since OpenVox Server 8.17.0 / 9.1.0 this variable had no effect.
+OpenVox Server now ships its own rule for the endpoint, which only allows certificates with the `pp_cli_auth` extension.
+This caused the variable's check to wrongly assume its rule was already added.
+
+The variable works again, but defaults to `false`.
+Set it to `true` to restore the previous behaviour and allow certificates without `pp_cli_auth` to clear the cache.
+
 ## Image tags: build numbers replace `-main` and `-v<container.version>`
 
 From 21 November 2026, images built from the `main` branch are tagged `<openvox.version>-<build>`
